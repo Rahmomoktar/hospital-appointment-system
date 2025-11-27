@@ -1,0 +1,85 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <title>Hospital Managament System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+    <link href="{% static 'css/bootstrap.min (1).css '  %}"rel="stylesheet">
+ 
+
+<body class="d-flex flex-column min-vh-100">
+    <nav class="navbar navbar-expand-lg bg-dark" data-bs-theme="dark">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="#">
+            <i class="fa-solid fa-hospital fa-lg" style="color: #fdfffa;"></i>    Gargaar Hospital</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarColor02" aria-controls="navbarColor02" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarColor02">
+            <ul class="navbar-nav me-auto">
+              <li class="nav-item">
+                <a class="nav-link active" href="#">
+                  <i class="fa-solid fa-house-user xs" style="color: #06d233;  "></i>  Home
+                  <span class="visually-hidden">(current)</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'doctors'%}">
+                    <i class="fa-solid fa-list xs" style="color: #f2f8f3;"></i>     Docters</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'pati'%}">
+                    <i class="fa-solid fa-list xs" style="color: #f0f3f1;"></i>     Patients</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'staff'%}">
+                    <i class="fa-solid fa-list xs" style="color: #f0f3f1;"></i>       Staffs</a>
+                 
+                       <li class="nav-item">
+                        <a class="nav-link" href="{% url 'signup'%}">
+                 <i class="fa-solid fa-right-to-bracket xs" style="color: #f4f4f3;"></i>    Signup</a>
+                        </li>
+                        <li class="nav-item">
+                          <a class="nav-link" href="{% url 'logout'%}">
+                   <i class="fa-solid fa-right-to-bracket xs" style="color: #f4f4f3;"></i>   logout</a>
+                          </li>
+
+                        
+              
+            </ul>
+        
+          </div>
+        </div>
+      </nav>
+
+          <div class="container mt-4">
+        <h1 class="text-center">Welcome to Gargaar Hospital</h1>
+        <div class="row">
+            <div class="col-md-4">
+                <img src="{% static 'image2' %}" class="img-fluid" alt="Hospital Image 1">
+            </div>
+            <div class="col-md-4">
+                <img src="{% static 'image1' %}" class="img-fluid" alt="Hospital Image 2">
+            </div>
+            <div class="col-md-4">
+                <img src="{% static 'image3' %}" class="img-fluid" alt="Hospital Image 3">
+            </div>
+        </div>
+    </div>
+ 
+    <footer class="mt-auto mb-4">
+        <div class="text-center">
+            <span>
+
+               
+                <p>  Copyright &copy; {% now "Y" %} Gargaar Hospital.</p>
+            </span>
+        </div>
+    </footer>
+    
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</head>
+</html>

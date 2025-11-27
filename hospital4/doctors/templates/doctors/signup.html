@@ -1,0 +1,230 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <title>Hospital Managament System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+    <link href="{% static 'css/bootstrap.min (1).css '  %}"rel="stylesheet">
+ 
+
+<body class="d-flex flex-column min-vh-100">
+    <nav class="navbar navbar-expand-lg bg-dark" data-bs-theme="dark">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="#">
+            <i class="fa-solid fa-hospital fa-lg" style="color: #fdfffa;"></i>    Gargaar Hospital</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarColor02" aria-controls="navbarColor02" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarColor02">
+            <ul class="navbar-nav me-auto">
+              <li class="nav-item">
+                <a class="nav-link active" href="#">
+                  <i class="fa-solid fa-house-user xs" style="color: #06d233;  "></i>  Home
+                  <span class="visually-hidden">(current)</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'doctors'%}">
+                    <i class="fa-solid fa-list xs" style="color: #f2f8f3;"></i>     Docters</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'pati'%}">
+                    <i class="fa-solid fa-list xs" style="color: #f0f3f1;"></i>     Patients</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'staff'%}">
+                    <i class="fa-solid fa-list xs" style="color: #f0f3f1;"></i>       Staffs</a>
+                 
+                       <li class="nav-item">
+                        <a class="nav-link" href="{% url 'signup'%}">
+                 <i class="fa-solid fa-right-to-bracket xs" style="color: #f4f4f3;"></i>    Signup</a>
+                        </li>
+                        <li class="nav-item">
+                          <a class="nav-link" href="{% url 'logout'%}">
+                   <i class="fa-solid fa-right-to-bracket xs" style="color: #f4f4f3;"></i>   logout</a>
+                          </li>
+
+                        
+              
+            </ul>
+        
+          </div>
+        </div>
+      </nav>
+      <!DOCTYPE html>
+      <html lang="en">
+      <head>
+        
+          <title>Signup Page</title>
+       
+          <link rel="preconnect" href="https://fonts.gstatic.com">
+          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+          <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+          <!--Stylesheet-->
+          <style media="screen">
+            *,
+      *:before,
+      *:after{
+          padding: 0;
+          margin: 0;
+          box-sizing: border-box;
+      }
+      body{
+          background-color: #080710;
+      }
+      .background{
+          width: 300px; /* Reduced width */
+          height: 360px; /* Reduced height */
+          position: absolute;
+          transform: translate(-50%,-50%);
+          left: 50%;
+          top: 50%;
+      }
+      .background .shape{
+          height: 150px;
+          width: 150px;
+          position: absolute;
+          border-radius: 50%;
+      }
+      .shape:first-child{
+          background: linear-gradient(
+              #1845ad,
+              #23a2f6
+          );
+          left: -60px;
+          top: -60px;
+      }
+      .shape:last-child{
+          background: linear-gradient(
+              to right,
+              #ff512f,
+              #f09819
+          );
+          right: -20px;
+          bottom: -60px;
+      }
+      form{
+          height: 400px; /* Reduced height */
+          width: 300px; /* Reduced width */
+          background-color: rgba(255,255,255,0.13);
+          position: absolute;
+          transform: translate(-50%,-50%);
+          top: 50%;
+          left: 50%;
+          border-radius: 10px;
+          backdrop-filter: blur(10px);
+          border: 2px solid rgba(255,255,255,0.1);
+          box-shadow: 0 0 40px rgba(8,7,16,0.6);
+          padding: 30px 20px; /* Adjusted padding */
+      }
+      form *{
+          font-family: 'Poppins',sans-serif;
+          color: #ffffff;
+          letter-spacing: 0.5px;
+          outline: none;
+          border: none;
+      }
+      form h3{
+          font-size: 24px; /* Reduced font size */
+          font-weight: 500;
+          line-height: 32px;
+          text-align: center;
+      }
+      
+      label{
+          display: block;
+          margin-top: 20px; /* Reduced margin */
+          font-size: 14px; /* Reduced font size */
+          font-weight: 500;
+      }
+      input{
+          display: block;
+          height: 30px; /* Reduced height */
+          width: 100%;
+          background-color: rgba(255,255,255,0.07);
+          border-radius: 3px;
+          padding: 0 10px;
+          margin-top: 2px;
+          font-size: 12px; /* Reduced font size */
+          font-weight: 300;
+      }
+      ::placeholder{
+          color: #e5e5e5;
+      }
+      button{
+          margin-top: 10px; /* Reduced margin */
+          width: 100%;
+          background-color: #ffffff;
+          color: #080710;
+          padding: 10px 0; /* Reduced padding */
+          font-size: 16px; /* Reduced font size */
+          font-weight: 600;
+          border-radius: 5px;
+          cursor: pointer;
+      }
+      .social{
+        margin-top: 20px; /* Reduced margin */
+        display: flex;
+      }
+      .social div{
+        background: red;
+        width: 100px; /* Reduced width */
+        border-radius: 3px;
+        padding: 5px 10px 10px 5px;
+        background-color: rgba(255,255,255,0.27);
+        color: #eaf0fb;
+        text-align: center;
+      }
+      .social div:hover{
+        background-color: rgba(255,255,255,0.47);
+      }
+      .social .fb{
+        margin-left: 15px; /* Reduced margin */
+      }
+      .social i{
+        margin-right: 4px;
+      }
+      
+          </style>
+      </head>
+      <body>
+          <div class="background">
+              <div class="shape"></div>
+              <div class="shape"></div>
+          </div>
+          <form action="" method="post">
+              {% csrf_token %} 
+              <h3>Signup Here</h3>
+      
+              <label for="username">Username</label>
+              <input type="text" placeholder="Username" name="username" id="username">
+      
+              <label for="email">Email</label>
+              <input type="email" placeholder="Email or Phone" name="email" id="email">
+      
+              <label for="password1">Password</label>
+              <input type="password" placeholder="Password" id="password1" name="password1">
+      
+      
+              <label for="password2">Confirm Password</label>
+              <input type="password" placeholder="Confirm Password" id="password2" name="password2">
+              <button type="submit">Signup</button>
+              
+              <a href="{% url 'login' %}" >I have an account already</a>
+          </form>
+      </body>
+      </html>
+
+
+     
+      
+      
+     
+ 
+    
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</head>
+</html>
